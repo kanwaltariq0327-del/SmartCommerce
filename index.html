@@ -17,7 +17,7 @@
     <header class="navbar">
       <!-- Nav Top -->
       <div class="nav-top">
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <button class="menu-toggle" id="menu-toggle">
           <i class="fas fa-bars"></i>
         </button>
 
@@ -29,21 +29,21 @@
             placeholder="Search for products"
             aria-label="Search"
           />
-          <button type="submit" aria-label="Submit search">
+          <button type="submit">
             <i class="fas fa-search"></i>
           </button>
         </form>
 
         <div class="nav-actions">
-          <a href="#" class="action-item" aria-label="Account">
+          <a href="#" class="action-item">
             <i class="far fa-user"></i>
             <span>Account</span>
           </a>
-          <a href="#" class="action-item" aria-label="Wishlist">
+          <a href="#" class="action-item">
             <i class="far fa-heart"></i>
             <span>Wishlist</span>
           </a>
-          <a href="#" class="action-item cart-btn" aria-label="Shopping Cart">
+          <a href="#" class="action-item cart-btn">
             <i class="fas fa-shopping-bag"></i>
             <span class="cart-badge">0</span>
             <span>Cart</span>
@@ -52,64 +52,41 @@
       </div>
 
       <!-- Nav Bottom -->
-      <nav class="nav-bottom" id="navDrawer">
+      <nav class="nav-bottom" id="nav-Drawer">
         <div class="drawer-header">
           <span>Categories</span>
-          <button class="close-btn" id="closeDrawer" aria-label="Close menu">
-            &times;
-          </button>
+          <button class="close-btn" id="close-Drawer">&times;</button>
         </div>
         <ul class="nav-links">
-          <li><a href="#">New Arrivals</a></li>
-          <li><a href="#">Electronics</a></li>
-          <li><a href="#">Fashion</a></li>
-          <li><a href="#">Home & Living</a></li>
-          <li><a href="#">Beauty</a></li>
-          <li><a href="#" class="sale-link">Flash Sale</a></li>
+          <li>
+            <a href="#dashboard-section" class="active">
+              <span>▦</span> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#products-section"> <span>▣</span> Products </a>
+          </li>
+          <li>
+            <a href="#customers-section"> <span>♙</span> Customers </a>
+          </li>
+          <li>
+            <a href="#orders-section"> <span>🛒</span> Orders </a>
+          </li>
+          <li>
+            <a href="#reports-section"> <span>▤</span> Reports </a>
+          </li>
+          <li><a href="#" class="categories-link">Categories</a></li>
         </ul>
+        <div class="drawer-footer">
+          <button type="button" id="logout-btn" class="logout-btn">
+            ↪ Logout
+          </button>
+        </div>
       </nav>
 
       <div class="backdrop" id="backdrop"></div>
     </header>
-    <!-- Sidebar Toggle Button -->
-    <button
-      class="sidebar-toggle"
-      id="sidebar-toggle"
-      aria-label="Open sidebar"
-      aria-expanded="true"
-      aria-controls="sidebar"
-    >
-      ☰
-    </button>
-
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
-        <h2>SmartCommerce</h2>
-      </div>
-      <nav class="sidebar-nav" aria-label="Main navigation">
-        <a href="#dashboard-section" class="nav-link active">
-          <span>▦</span> Dashboard
-        </a>
-        <a href="#products-section" class="nav-link">
-          <span>▣</span> Products
-        </a>
-        <a href="#customers-section" class="nav-link">
-          <span>♙</span> Customers
-        </a>
-        <a href="#orders-section" class="nav-link"> <span>🛒</span> Orders </a>
-        <a href="#reports-section" class="nav-link"> <span>▤</span> Reports </a>
-        <a href="#settings-section" class="nav-link">
-          <span>⚙</span> Settings
-        </a>
-      </nav>
-
-      <div class="sidebar-footer">
-        <button type="button" id="logout-btn" class="logout-btn">
-          ↪ Logout
-        </button>
-      </div>
-    </aside>
+    
     <main>
       <section class="auth-container">
         <div class="auth-wrapper">
@@ -119,157 +96,169 @@
               alt="SmartCommerce branding with a glowing purple glass orb"
             />
           </div>
-          <!-- LOGIN FORM -->
-          <div id="login-section" class="auth-section">
-            <h1>Welcome Back</h1>
-            <p>Login to your SmartCommerce account.</p>
+          <div>
+            <!-- LOGIN FORM -->
+            <div id="login-section" class="auth-section">
+              <h1><span>Welcome</span> Back</h1>
+              <p>Login to your SmartCommerce account.</p>
 
-            <form id="login-form" novalidate>
-              <div class="form-group">
-                <label for="login-email">Email Address</label>
-                <input
-                  type="email"
-                  id="login-email"
-                  name="email"
-                  placeholder="Enter your email"
-                  required
-                />
-                <small class="error-message" id="login-email-error"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="login-password">Password</label>
-
-                <div class="password-wrapper">
+              <form id="login-form" novalidate>
+                <div class="form-group">
+                  <label for="login-email">Email Address:</label>
                   <input
-                    type="password"
-                    id="login-password"
-                    name="password"
-                    placeholder="Enter your password"
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    placeholder="Enter your email"
                     required
                   />
-
-                  <button
-                    type="button"
-                    class="toggle-password"
-                    data-target="login-password"
-                  >
-                    Show
-                  </button>
+                  <small class="error-message" id="login-email-error"></small>
                 </div>
 
-                <small class="error-message" id="login-password-error"></small>
-              </div>
+                <div class="form-group">
+                  <label for="login-password">Password:</label>
 
-              <div class="form-options">
-                <label>
+                  <div class="password-wrapper">
+                    <input
+                      type="password"
+                      id="login-password"
+                      name="password"
+                      placeholder="Enter your password"
+                      required
+                    />
+
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      data-target="login-password"
+                    >
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+
+                  <small
+                    class="error-message"
+                    id="login-password-error"
+                  ></small>
+                </div>
+
+                <div class="form-options">
                   <input type="checkbox" id="remember-me" />
-                  Remember me
-                </label>
-              </div>
-
-              <button type="submit">Login</button>
-
-              <p>
-                Don't have an account?
-                <button type="button" id="show-register">Register</button>
-              </p>
-            </form>
-          </div>
-
-          <!-- REGISTRATION FORM -->
-          <div id="register-section" class="auth-section">
-            <h1>Create Account</h1>
-            <p>Register for your SmartCommerce account.</p>
-
-            <form id="register-form" novalidate>
-              <div class="form-group">
-                <label for="register-name">Full Name</label>
-                <input
-                  type="text"
-                  id="register-name"
-                  name="name"
-                  placeholder="Enter your full name"
-                  required
-                />
-                <small class="error-message" id="register-name-error"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="register-email">Email Address</label>
-                <input
-                  type="email"
-                  id="register-email"
-                  name="email"
-                  placeholder="Enter your email"
-                  required
-                />
-                <small class="error-message" id="register-email-error"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="register-password">Password</label>
-
-                <div class="password-wrapper">
-                  <input
-                    type="password"
-                    id="register-password"
-                    name="password"
-                    placeholder="Create a password"
-                    required
-                  />
-
-                  <button
-                    type="button"
-                    class="toggle-password"
-                    data-target="register-password"
-                  >
-                    Show
-                  </button>
+                  <label> Remember me </label>
                 </div>
 
-                <small
-                  class="error-message"
-                  id="register-password-error"
-                ></small>
-              </div>
+                <button type="submit">Login</button>
 
-              <div class="form-group">
-                <label for="confirm-password">Confirm Password</label>
+                <p>
+                  Don't have an account?
+                  <button type="button" id="show-register">Register</button>
+                </p>
+              </form>
+            </div>
 
-                <div class="password-wrapper">
+            <!-- REGISTRATION FORM -->
+            <div id="register-section" class="auth-section">
+              <h1><span>Create</span> Account</h1>
+              <p>Register for your SmartCommerce account.</p>
+
+              <form id="register-form" novalidate>
+                <div class="form-group">
+                  <label for="register-name">Full Name</label>
                   <input
-                    type="password"
-                    id="confirm-password"
-                    name="confirmPassword"
-                    placeholder="Confirm your password"
+                    type="text"
+                    id="register-name"
+                    name="name"
+                    placeholder="Enter your full name"
                     required
                   />
-
-                  <button
-                    type="button"
-                    class="toggle-password"
-                    data-target="confirm-password"
-                  >
-                    Show
-                  </button>
+                  <small class="error-message" id="register-name-error"></small>
                 </div>
 
-                <small
-                  class="error-message"
-                  id="confirm-password-error"
-                ></small>
-              </div>
+                <div class="form-group">
+                  <label for="register-email">Email Address</label>
+                  <input
+                    type="email"
+                    id="register-email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                  />
+                  <small
+                    class="error-message"
+                    id="register-email-error"
+                  ></small>
+                </div>
 
-              <button type="submit">Create Account</button>
+                <div class="form-group">
+                  <label for="register-password">Password</label>
 
-              <p>
-                Already have an account?
-                <button type="button" id="show-login">Login</button>
-              </p>
-            </form>
+                  <div class="password-wrapper">
+                    <input
+                      type="password"
+                      id="register-password"
+                      name="password"
+                      placeholder="Create a password"
+                      required
+                    />
+
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      data-target="register-password"
+                    >
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+
+                  <small
+                    class="error-message"
+                    id="register-password-error"
+                  ></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="confirm-password">Confirm Password</label>
+
+                  <div class="password-wrapper">
+                    <input
+                      type="password"
+                      id="confirm-password"
+                      name="confirmPassword"
+                      placeholder="Confirm your password"
+                      required
+                    />
+
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      data-target="confirm-password"
+                    >
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+
+                  <small
+                    class="error-message"
+                    id="confirm-password-error"
+                  ></small>
+                </div>
+
+                <button type="submit">Create Account</button>
+
+                <p>
+                  Already have an account?
+                  <button type="button" id="show-login">Login</button>
+                </p>
+              </form>
+            </div>
           </div>
         </div>
+      </section>
+      <!-- DASHBOARD SECTION -->
+      <section id="dashboard-section" class="dashboard-section">
+        <h1>Welcome to SmartCommerce!</h1>
+        <p id="welcome-message"></p>
+        <button type="button" id="logout-btn">Logout</button>
       </section>
     </main>
 
