@@ -1,4 +1,11 @@
-import { getData, saveData } from "../data/storage.js";
+import {
+  saveData,
+  getData,
+  removeData,
+  saveSession,
+  removeSession,
+  getSession,
+} from "../data/storage.js";
 
 // VISIBILITY BUTTONS
 const loginSection = document.getElementById("login-section");
@@ -139,7 +146,16 @@ loginForm.addEventListener("submit", (e) => {
     email: existingUser.email,
   };
 
-  saveData("session", session);
+  // remember me button functionality
+  const rememberMe = document.getElementById("remember-me");
+  if (rememberMe.checked) {
+    saveData("session", session);
+    removeSession("session");
+  } else {
+    saveSession("session", session);
+    removeData("session");
+  }
+
   //dashboard ids
   const authContainer = document.querySelector(".auth-container");
   const dashboardSection = document.getElementById("dashboard-section");
@@ -151,8 +167,7 @@ loginForm.addEventListener("submit", (e) => {
 });
 
 //CHECKING SESSION WHEN PAGE LOADS
-
-const savedSession = getData("session");
+const savedSession = getData("session").length !== 0 ? getData("session") : getSession("session");
 const authContainer = document.querySelector(".auth-container");
 const dashboardSection = document.getElementById("dashboard-section");
 const welcomeMessage = document.getElementById("welcome-message");
@@ -165,20 +180,13 @@ if (!Array.isArray(savedSession) && savedSession.userId) {
   dashboardSection.classList.remove("show");
 }
 
-// 
+// IMPLEMENTING LOGOUT
 const logoutBtn = document.getElementById("logout-btn");
 logoutBtn.addEventListener("click", () => {
-  // Remove session
   removeData("session");
-
-  // Hide dashboard
-  dashboardSection.style.display = "none";
-
-  // Show authentication container
-  authContainer.style.display = "block";
-
-  // Reset login form
+  removeSession("session");
+  dashboardSection.classList.remove("show");
+  authContainer.classList.remove("hide");
   loginForm.reset();
-
   console.log("User logged out successfully!");
 });

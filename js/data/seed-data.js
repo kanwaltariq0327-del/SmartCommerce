@@ -1,7 +1,5 @@
 export const initialProducts = [
-  // ============================
-  // 1. ELECTRONICS (20 PRODUCTS)
-  // ============================
+  // ELECTRONICS PRODUCTS
   {
     id: "p001",
     name: "Wireless Mouse",
@@ -163,9 +161,7 @@ export const initialProducts = [
     quantity: 4
   },
 
-  // ============================
-  // 2. CLOTHING (20 PRODUCTS)
-  // ============================
+  // CLOTHING PRODUCTS
   {
     id: "p021",
     name: "Cotton T-Shirt",
@@ -327,9 +323,7 @@ export const initialProducts = [
     quantity: 5
   },
 
-  // ============================
-  // 3. FOOTWEAR (20 PRODUCTS)
-  // ============================
+  // FOOTWEAR PRODUCTS
   {
     id: "p041",
     name: "Running Shoes",
@@ -491,9 +485,7 @@ export const initialProducts = [
     quantity: 4
   },
 
-  // ============================
-  // 4. HOME & KITCHEN (20 PRODUCTS)
-  // ============================
+  // 4. HOME & KITCHEN PRODUCTS
   {
     id: "p061",
     name: "Electric Kettle",
@@ -656,6 +648,157 @@ export const initialProducts = [
   }
 ];
 
-export const initialCustomers = [];
+export const initialCustomers = [
+  {
+    id: "c001",
+    name: "Ayesha Khan",
+    email: "ayesha@example.com",
+    phone: "03001234567",
+    address: "Lahore, Pakistan",
+  },
+  {
+    id: "c002",
+    name: "Ali Ahmed",
+    email: "ali@example.com",
+    phone: "03012345678",
+    address: "Karachi, Pakistan",
+  },
+  {
+    id: "c003",
+    name: "Fatima Noor",
+    email: "fatima@example.com",
+    phone: "03123456789",
+    address: "Islamabad, Pakistan",
+  },
+  {
+    id: "c004",
+    name: "Usman Malik",
+    email: "usman@example.com",
+    phone: "03214567890",
+    address: "Multan, Pakistan",
+  },
+  {
+    id: "c005",
+    name: "Zara Siddiqui",
+    email: "zara@example.com",
+    phone: "03331234567",
+    address: "Faisalabad, Pakistan",
+  },
+  {
+    id: "c006",
+    name: "Hamza Raza",
+    email: "hamza@example.com",
+    phone: "03451234567",
+    address: "Rawalpindi, Pakistan",
+  },
+  {
+    id: "c007",
+    name: "Mariam Sheikh",
+    email: "mariam@example.com",
+    phone: "03009876543",
+    address: "Peshawar, Pakistan",
+  },
+  {
+    id: "c008",
+    name: "Bilal Hussain",
+    email: "bilal@example.com",
+    phone: "03119876543",
+    address: "Sialkot, Pakistan",
+  },
+  {
+    id: "c009",
+    name: "Hira Iqbal",
+    email: "hira@example.com",
+    phone: "03219876543",
+    address: "Gujranwala, Pakistan",
+  },
+  {
+    id: "c010",
+    name: "Daniyal Shah",
+    email: "daniyal@example.com",
+    phone: "03339876543",
+    address: "Hyderabad, Pakistan",
+  },
+];
 
-export const initialOrders = [];
+// HELPER FUNCTION TO COUNT THE TOTAL AMOUNT OF PRODUCTS AND RETURN THE DATA
+function createOrder(id, customerId, date, status, items) {
+  const total = items.reduce((sum, item) => { return sum + item.price * item.quantity}, 0);
+  return {
+    id,
+    customerId,
+    date,
+    status,
+    items,
+    total
+  }
+}
+export const initialOrders = [
+  // DELIVERED ORDERS
+  createOrder("o001", "c001", "2026-12-01", "Delivered", [
+    { productId: "p001", name: "Wireless Mouse", price: 25, quantity: 2 },
+    { productId: "p002", name: "Wireless Keyboard", price: 40, quantity: 1 },
+  ]),
+
+  createOrder("o002", "c002", "2026-12-03", "Delivered", [
+    { productId: "p003", name: "Bluetooth Headphones", price: 55, quantity: 1 },
+    { productId: "p004", name: "USB-C Cable", price: 12, quantity: 2 },
+  ]),
+
+  createOrder("o003", "c003", "2026-12-05", "Delivered", [
+    { productId: "p041", name: "Running Shoes", price: 75, quantity: 1 },
+  ]),
+
+  createOrder("o004", "c004", "2026-12-08", "Delivered", [
+    { productId: "p061", name: "Electric Kettle", price: 35, quantity: 2 },
+  ]),
+
+  createOrder("o005", "c005", "2026-12-10", "Delivered", [
+    { productId: "p021", name: "Cotton T-Shirt", price: 20, quantity: 3 },
+    { productId: "p022", name: "Denim Jeans", price: 45, quantity: 1 },
+  ]),
+
+  // PROCESSING ORDERS
+  createOrder("o006", "c006", "2026-12-11", "Processing", [
+    { productId: "p005", name: "Power Bank", price: 35, quantity: 2 },
+  ]),
+
+  createOrder("o007", "c007", "2026-12-12", "Processing", [
+    { productId: "p006", name: "Smart Watch", price: 120, quantity: 1 },
+    { productId: "p007", name: "USB Flash Drive 64GB", price: 15, quantity: 1 },
+  ]),
+
+  createOrder("o008", "c008", "2026-12-13", "Processing", [
+    { productId: "p042", name: "Casual Sneakers", price: 60, quantity: 1 },
+  ]),
+
+  createOrder("o009", "c009", "2026-12-14", "Processing", [
+    { productId: "p064", name: "Non-Stick Frying Pan", price: 30, quantity: 2 },
+  ]),
+
+  // PENDING ORDERS
+  createOrder("o010", "c010", "2026-12-15", "Pending", [
+    { productId: "p008", name: "Portable Bluetooth Speaker", price: 65, quantity: 1 },
+  ]),
+
+  createOrder("o011", "c001", "2026-12-16", "Pending", [
+    { productId: "p010", name: "Laptop Stand", price: 30, quantity: 1 },
+  ]),
+
+  createOrder("o012", "c002", "2026-12-17", "Pending", [
+    { productId: "p065", name: "Stainless Steel Water Bottle", price: 20, quantity: 2 },
+  ]),
+
+  // CANCELLED ORDERS
+  createOrder("o013", "c003", "2026-11-25", "Cancelled", [
+    { productId: "p001", name: "Wireless Mouse", price: 25, quantity: 1 },
+  ]),
+
+  createOrder("o014", "c005", "2026-11-28", "Cancelled", [
+    { productId: "p041", name: "Running Shoes", price: 75, quantity: 1 },
+  ]),
+
+  createOrder("o015", "c008", "2026-11-30", "Cancelled", [
+    { productId: "p003", name: "Bluetooth Headphones", price: 55, quantity: 1 },
+  ]),
+];

@@ -1,3 +1,35 @@
+/* ---------- Styling Overall---------- */
+:root {
+  /* Colors */
+  --color-primary: #be03fd;
+  --color-primary-dark: #8500b5;
+  --color-primary-soft: #f8e8ff;
+  --color-danger: #ef4444;
+  --color-danger-dark: #dc2626;
+  --color-bg: #f7f4fa;
+  --color-surface: #ffffff;
+  --color-text: #1f1b24;
+  --color-muted: #6b7280;
+  --color-border: #ebe4f0;
+  --color-text-soft: #374151;
+  --color-input-bg: #ffffff;
+  --color-accent-text: #8500b5;
+  --color-error: #dc2626;
+  color-scheme: light;
+
+  /* Shape & depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 10px rgba(31, 27, 36, 0.08);
+  --shadow-lg: 0 20px 50px rgba(133, 0, 181, 0.15);
+
+  /* Layout */
+  --header-h: 72px;
+  --sidebar-w: 260px;
+  --page-gap: 24px;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -8,25 +40,52 @@
     sans-serif;
 }
 
-:root {
-  /* COLORS */
-  --color-primary: #be03fd;
-  --color-primary-dark: #8500b5;
+html {
+  scroll-behavior: smooth;
 }
 
-/* styling overall */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+a {
+  color: inherit;
+}
+
 button {
   border: none;
   padding: 10px 20px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   color: #fff;
   font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
   background-color: var(--color-primary);
-  transition: 0.2s ease-in;
+  transition:
+    background-color 0.2s ease-in,
+    color 0.2s ease-in;
 }
 
 button:hover {
   background-color: var(--color-primary-dark);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /*------------------------- Navbar Styles -------------------------*/
@@ -38,11 +97,10 @@ button:hover {
   z-index: 1000;
 }
 
-/* Top Bar Layout */
+/* Top Bar */
 .nav-top {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 14px 20px;
+  height: var(--header-h);
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -52,12 +110,17 @@ button:hover {
 .menu-toggle {
   display: none;
   background: none;
-  border: none;
+  padding: 6px 8px;
   font-size: 1.4rem;
-  cursor: pointer;
-  color: #111;
+  color: var(--color-text);
 }
 
+.menu-toggle:hover,
+.close-btn:hover {
+  background: none;
+  color: var(--color-primary);
+}
+/* ----------------------------- */
 .brand-logo {
   font-size: 1.5rem;
   font-weight: 800;
@@ -139,7 +202,7 @@ button:hover {
   border-radius: 999px;
 }
 
-/* Bottom Categories Row */
+/* Nav Bottom */
 .nav-bottom {
   border-top: 1px solid #f3f4f6;
   background: var(--color-primary);
@@ -180,11 +243,6 @@ button:hover {
   font-size: 1.4rem;
 }
 
-.nav-links .categories-link {
-  color: #000;
-  font-weight: 600;
-}
-
 .logout-btn {
   margin-right: 20px;
   border: 2px solid #ef4444;
@@ -196,7 +254,7 @@ button:hover {
   background-color: #ef444487;
 }
 
-/*------------------------- Login & Registration Styles -------------------------*/
+/*-------------- Auth Section: Login & Registration Styles -------------*/
 .auth-container {
   width: 100%;
   padding: 20px;
@@ -311,17 +369,20 @@ input[type="password"]::-ms-clear {
 
 /*------------------------- Dashboard Styles -------------------------*/
 .dashboard-section {
-  display: none;
-  justify-content: center;
-  align-items: center;
+  display: none; 
   flex-direction: column;
+  gap: var(--page-gap);
+  padding: 28px 32px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .show {
   display: flex;
 }
+
 .hide {
-  display: none;
+  display: none !important;
 }
 
 /*------------------------- Tablet Responsive Styles -------------------------*/
