@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SmartCommerce</title>
+    <!-- Apply saved/system theme before first paint (prevents a flash) -->
+    <script>
+      (function () {
+        var t;
+        try {
+          t = localStorage.getItem("smartcommerce-theme");
+        } catch (e) {}
+        if (!t) {
+          t = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -40,7 +55,7 @@
             <i class="far fa-user"></i>
             <span>Account</span>
           </a>
-          <a href="#" class="action-item">
+          <!-- <a href="#" class="action-item">
             <i class="far fa-heart"></i>
             <span>Wishlist</span>
           </a>
@@ -48,8 +63,18 @@
             <i class="fas fa-shopping-bag"></i>
             <span class="cart-badge">0</span>
             <span>Cart</span>
-          </a>
+          </a> -->
         </div>
+        <!-- theme toggle -->
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+        >
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
       </div>
       <!-- Nav Bottom -->
       <nav class="nav-bottom" id="nav-Drawer">
@@ -166,7 +191,7 @@
 
               <form id="register-form" novalidate>
                 <div class="form-group">
-                  <label for="register-name">Full Name</label>
+                  <label for="register-name">Full Name:</label>
                   <input
                     type="text"
                     id="register-name"
@@ -193,7 +218,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="register-password">Password</label>
+                  <label for="register-password">Password:</label>
 
                   <div class="password-wrapper">
                     <input
@@ -220,7 +245,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="confirm-password">Confirm Password</label>
+                  <label for="confirm-password">Confirm Password:</label>
 
                   <div class="password-wrapper">
                     <input
@@ -259,8 +284,119 @@
       </section>
       <!-- ===================== DASHBOARD ===================== -->
       <section id="dashboard-section" class="dashboard-section">
-        <h1>Welcome to SmartCommerce!</h1>
-        <p id="welcome-message"></p>
+        <div class="page-header">
+          <h1>Welcome to SmartCommerce!</h1>
+          <p id="welcome-message"></p>
+        </div>
+
+        <!--STATS-->
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Revenue</span>
+              <strong class="stat-value">$0.00</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Orders</span>
+              <strong class="stat-value">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Customers</span>
+              <strong class="stat-value">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+            <div class="stat-info">
+              <span class="stat-label">Products</span>
+              <strong class="stat-value">0</strong>
+            </div>
+          </article>
+        </div>
+
+        <!--PANELS-->
+        <div class="panels-grid">
+          <section class="panel panel-wide">
+            <div class="panel-header">
+              <h2>Recent orders</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="5" class="empty-state">
+                      No orders yet. New orders will appear here.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Top products</h2>
+            </div>
+            <p class="empty-state">
+              No products yet. Add a product to see it here.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>New customers</h2>
+            </div>
+            <p class="empty-state">
+              No customers yet. Sign-ups will appear here.
+            </p>
+          </section>
+          <!-- ORDER STATUS -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Order Status</h2>
+            </div>
+
+            <div class="chart-container chart-container-small">
+              <canvas id="order-status-chart">
+                Your browser does not support Canvas.
+              </canvas>
+            </div>
+          </section>
+
+          <!-- SALES OVERVIEW -->
+          <section class="panel panel-wide">
+            <div class="panel-header">
+              <h2>Sales Overview</h2>
+              <select id="sales-period">
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+              </select>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="sales-chart">
+                Your browser does not support Canvas.
+              </canvas>
+            </div>
+          </section>
+        </div>
       </section>
       <!-- ===================== CUSTOMER SECTION ===================== -->
       <section id="customers-section" class="customers-section">
@@ -268,7 +404,14 @@
           <h1>Customers</h1>
           <p>Manage customer information</p>
         </div>
-
+        <!-- SEARCH CUSTOMERS -->
+        <div class="search-container search-bar">
+          <input
+            type="search"
+            id="customer-search"
+            placeholder="Search customers by name, email or phone..."
+          />
+        </div>
         <div class="panel">
           <div class="panel-header">
             <h2>All Customers</h2>
@@ -278,7 +421,38 @@
               Add Customer
             </button>
           </div>
-
+          <!-- ADD CUSTOMER MODEL -->
+          <div id="customer-modal" class="modal">
+            <form id="customer-form">
+              <h2 id="customer-form-title">Add Customer</h2>
+              <input
+                type="text"
+                id="customer-name"
+                placeholder="Customer Name"
+                required
+              />
+              <input
+                type="email"
+                id="customer-email"
+                placeholder="Email Address"
+                required
+              />
+              <input
+                type="tel"
+                id="customer-phone"
+                placeholder="Phone Number"
+                required
+              />
+              <textarea
+                id="customer-address"
+                placeholder="Address"
+                required
+              ></textarea>
+              <button type="submit">Save Customer</button>
+              <button type="button" id="close-customer-modal">Cancel</button>
+            </form>
+          </div>
+          <!-- CUSTOMER TABLE -->
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -293,7 +467,7 @@
               </thead>
 
               <tbody id="customers-table-body">
-                <!-- Customer records will be inserted using JavaScript -->
+                <!-- Customer records will be inserted here using JavaScript -->
               </tbody>
             </table>
           </div>
@@ -305,26 +479,84 @@
           <h1>Orders</h1>
           <p>Manage and track customer orders.</p>
         </div>
+        <!-- ORDER SEARCH -->
+        <div class="search-container search-bar">
+          <input
+            type="search"
+            id="order-search"
+            placeholder="Search orders by ID or customer name..."
+          />
+          <div class="orders-filter">
+            <select id="order-status-filter">
+              <option value="all">All Orders</option>
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Order Records</h2>
+            <button id="add-order-btn">
+              <i class="fas fa-plus"></i>
+              Add Order
+            </button>
+          </div>
+          <!-- ADD ORDERS MODEL -->
+          <div id="order-modal" class="modal">
+            <form id="order-form">
+              <h2 id="order-form-title">Add Order</h2>
+              <!-- CUSTOMER -->
+              <label for="order-customer">Select Customer:</label>
+              <select id="order-customer" required>
+                <option value="">Choose a customer</option>
+              </select>
+              <!-- ORDER STATUS -->
+              <label for="order-status">Order Status</label>
+              <select id="order-status" required>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <!-- PRODUCTS -->
+              <div id="order-products-container">
+                <!-- Product fields will be generated dynamically -->
+              </div>
 
-        <!-- ORDERS TABLE -->
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Customer</th>
-                <th>Order Date</th>
-                <th>Products</th>
-                <th>Total Amount</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
+              <button type="button" id="add-order-product-btn">
+                Add Product
+              </button>
 
-            <tbody id="orders-table-body">
-              <!-- Orders will be displayed dynamically -->
-            </tbody>
-          </table>
+              <!-- ORDER TOTAL -->
+              <p>Total: <span id="order-total">0.00</span></p>
+
+              <button type="submit">Save Order</button>
+              <button type="button" id="close-order-modal">Cancel</button>
+            </form>
+          </div>
+          <!-- ORDERS TABLE -->
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Order Date</th>
+                  <th>Products</th>
+                  <th>Total Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="orders-table-body">
+                <!-- Orders will be displayed dynamically -->
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
     </main>
