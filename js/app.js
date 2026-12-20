@@ -1,7 +1,7 @@
 import {
   initialProducts,
   initialCustomers,
-  initialOrders
+  initialOrders,
 } from "./data/seed-data.js";
 import { saveData, getData, removeData } from "./data/storage.js";
 import "./modules/auth.js";
@@ -12,31 +12,74 @@ import "./modules/product.js";
 import { initializeDashboard } from "./modules/dashboard.js";
 
 // TOGGLE MENU FOR TOP NAV
-const menuToggle = document.getElementById('menu-toggle');
-const closeDrawer = document.getElementById('close-Drawer');
-const navDrawer = document.getElementById('nav-Drawer');
-const backdrop = document.getElementById('backdrop');
+const menuToggle = document.getElementById("menu-toggle");
+const closeDrawer = document.getElementById("close-Drawer");
+const navDrawer = document.getElementById("nav-Drawer");
+const backdrop = document.getElementById("backdrop");
 
 function toggleMenu(isOpen) {
-  navDrawer.classList.toggle('open', isOpen);
-  backdrop.classList.toggle('active', isOpen);
+  navDrawer.classList.toggle("open", isOpen);
+  backdrop.classList.toggle("active", isOpen);
 }
-  //toggling between classes to show/hide the menu 
-menuToggle.addEventListener('click', () => toggleMenu(true));
-closeDrawer.addEventListener('click', () => toggleMenu(false));
-backdrop.addEventListener('click', () => toggleMenu(false));
+//toggling between classes to show/hide the menu
+menuToggle.addEventListener("click", () => toggleMenu(true));
+closeDrawer.addEventListener("click", () => toggleMenu(false));
+backdrop.addEventListener("click", () => toggleMenu(false));
+
+// SIDEBAR NAVIGATION
+const navLinks = document.querySelectorAll(".nav-links a");
+
+const sections = document.querySelectorAll(
+  "#dashboard-section, #products-section, #customers-section, #orders-section, #reports-section, #settings-section",
+);
+
+// SECTION VISIBILITY WHEN NAVIGATING
+navLinks.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const targetId = link.getAttribute("href").slice(1);
+    const targetSection = document.getElementById(targetId);
+
+    if (!targetSection) return;
+
+    // Hide all sections
+    sections.forEach((section) => {
+      section.classList.remove("active");
+    });
+
+    // Show selected section
+    targetSection.classList.add("active");
+
+    // Refresh dashboard whenever it is opened
+    if (targetId === "dashboard-section") {
+      initializeDashboard();
+    }
+
+    // Update active navigation link
+    navLinks.forEach((navLink) => {
+      navLink.classList.remove("active");
+    });
+
+    // Close mobile drawer after selecting a section
+    navDrawer.classList.remove("open");
+    backdrop.classList.remove("active");
+
+    link.classList.add("active");
+  });
+});
 
 // iNITIALIZING DATA INTO LOCAL STORAGE
 function initializeData() {
   if (getData("products").length === 0) {
     saveData("products", initialProducts);
-  };
+  }
   if (getData("customers").length === 0) {
     saveData("customers", initialCustomers);
-  };
+  }
   if (getData("orders").length === 0) {
     saveData("orders", initialOrders);
-  };
+  }
 }
 initializeData();
 initializeDashboard();

@@ -3,6 +3,8 @@ import {
   updateDashboardStats,
   displayRecentOrders,
   displayTopProducts,
+  displayOrderStatusChart,
+  displaySalesChart
 } from "./dashboard.js";
 
 const ordersTableBody = document.getElementById("orders-table-body");
@@ -55,7 +57,7 @@ function displayOrders(searchTerm = "", statusFilter = "all") {
         <td>${productsName}</td>
         <td>${order.total}</td>
         <td>${order.status}</td>
-        <td>
+        <td class="edit-delete-btn">
             <button class="edit-order" data-id="${order.id}">
             <i class="fas fa-edit"></i>
             </button>
@@ -453,6 +455,8 @@ orderForm.addEventListener("submit", (e) => {
   updateDashboardStats();
   displayRecentOrders();
   displayTopProducts();
+  displayOrderStatusChart();
+  displaySalesChart();
   displayOrders();
   alert("Order added successfully!");
 

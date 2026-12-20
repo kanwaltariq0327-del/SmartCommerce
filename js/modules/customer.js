@@ -35,7 +35,7 @@ function displayCustomers(searchTerm = "") {
       <td>${customer.email}</td>
       <td>${customer.phone}</td>
       <td>${customer.address}</td>
-      <td>
+      <td class="edit-delete-btn">
         <button class="edit-customer" data-id="${customer.id}">
           <i class="fas fa-edit"></i>
         </button>

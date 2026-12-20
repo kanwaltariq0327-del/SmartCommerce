@@ -6,7 +6,7 @@ export const initialProducts = [
     sku: "ELEC001",
     category: "Electronics",
     price: 25,
-    quantity: 35
+    quantity: 35,
   },
   {
     id: "p002",
@@ -14,7 +14,7 @@ export const initialProducts = [
     sku: "ELEC002",
     category: "Electronics",
     price: 40,
-    quantity: 20
+    quantity: 20,
   },
   {
     id: "p003",
@@ -22,7 +22,7 @@ export const initialProducts = [
     sku: "ELEC003",
     category: "Electronics",
     price: 55,
-    quantity: 15
+    quantity: 15,
   },
   {
     id: "p004",
@@ -30,7 +30,7 @@ export const initialProducts = [
     sku: "ELEC004",
     category: "Electronics",
     price: 12,
-    quantity: 50
+    quantity: 50,
   },
   {
     id: "p005",
@@ -38,7 +38,7 @@ export const initialProducts = [
     sku: "ELEC005",
     category: "Electronics",
     price: 35,
-    quantity: 18
+    quantity: 18,
   },
   {
     id: "p006",
@@ -46,7 +46,7 @@ export const initialProducts = [
     sku: "ELEC006",
     category: "Electronics",
     price: 120,
-    quantity: 12
+    quantity: 12,
   },
   {
     id: "p007",
@@ -54,7 +54,7 @@ export const initialProducts = [
     sku: "ELEC007",
     category: "Electronics",
     price: 15,
-    quantity: 40
+    quantity: 40,
   },
   {
     id: "p008",
@@ -62,7 +62,7 @@ export const initialProducts = [
     sku: "ELEC008",
     category: "Electronics",
     price: 65,
-    quantity: 9
+    quantity: 9,
   },
   {
     id: "p009",
@@ -70,7 +70,7 @@ export const initialProducts = [
     sku: "ELEC009",
     category: "Electronics",
     price: 45,
-    quantity: 14
+    quantity: 14,
   },
   {
     id: "p010",
@@ -78,7 +78,7 @@ export const initialProducts = [
     sku: "ELEC010",
     category: "Electronics",
     price: 30,
-    quantity: 25
+    quantity: 25,
   },
   {
     id: "p011",
@@ -86,7 +86,7 @@ export const initialProducts = [
     sku: "ELEC011",
     category: "Electronics",
     price: 75,
-    quantity: 16
+    quantity: 16,
   },
   {
     id: "p012",
@@ -94,7 +94,7 @@ export const initialProducts = [
     sku: "ELEC012",
     category: "Electronics",
     price: 18,
-    quantity: 32
+    quantity: 32,
   },
   {
     id: "p013",
@@ -102,7 +102,7 @@ export const initialProducts = [
     sku: "ELEC013",
     category: "Electronics",
     price: 85,
-    quantity: 11
+    quantity: 11,
   },
   {
     id: "p014",
@@ -110,7 +110,7 @@ export const initialProducts = [
     sku: "ELEC014",
     category: "Electronics",
     price: 10,
-    quantity: 45
+    quantity: 45,
   },
   {
     id: "p015",
@@ -118,7 +118,7 @@ export const initialProducts = [
     sku: "ELEC015",
     category: "Electronics",
     price: 28,
-    quantity: 22
+    quantity: 22,
   },
   {
     id: "p016",
@@ -126,7 +126,7 @@ export const initialProducts = [
     sku: "ELEC016",
     category: "Electronics",
     price: 90,
-    quantity: 8
+    quantity: 8,
   },
   {
     id: "p017",
@@ -134,7 +134,7 @@ export const initialProducts = [
     sku: "ELEC017",
     category: "Electronics",
     price: 180,
-    quantity: 7
+    quantity: 7,
   },
   {
     id: "p018",
@@ -142,7 +142,7 @@ export const initialProducts = [
     sku: "ELEC018",
     category: "Electronics",
     price: 32,
-    quantity: 19
+    quantity: 19,
   },
   {
     id: "p019",
@@ -150,7 +150,7 @@ export const initialProducts = [
     sku: "ELEC019",
     category: "Electronics",
     price: 22,
-    quantity: 0
+    quantity: 0,
   },
   {
     id: "p020",
@@ -158,7 +158,7 @@ export const initialProducts = [
     sku: "ELEC020",
     category: "Electronics",
     price: 95,
-    quantity: 4
+    quantity: 4,
   },
 
   // CLOTHING PRODUCTS
@@ -168,7 +168,7 @@ export const initialProducts = [
     sku: "CLOTH001",
     category: "Clothing",
     price: 20,
-    quantity: 40
+    quantity: 40,
   },
   {
     id: "p022",
@@ -176,7 +176,7 @@ export const initialProducts = [
     sku: "CLOTH002",
     category: "Clothing",
     price: 45,
-    quantity: 25
+    quantity: 25,
   },
   {
     id: "p023",
@@ -184,7 +184,7 @@ export const initialProducts = [
     sku: "CLOTH003",
     category: "Clothing",
     price: 38,
-    quantity: 18
+    quantity: 18,
   },
   {
     id: "p024",
@@ -192,7 +192,7 @@ export const initialProducts = [
     sku: "CLOTH004",
     category: "Clothing",
     price: 35,
-    quantity: 22
+    quantity: 22,
   },
   {
     id: "p025",
@@ -200,7 +200,7 @@ export const initialProducts = [
     sku: "CLOTH005",
     category: "Clothing",
     price: 42,
-    quantity: 15
+    quantity: 15,
   },
   {
     id: "p026",
@@ -208,7 +208,7 @@ export const initialProducts = [
     sku: "CLOTH006",
     category: "Clothing",
     price: 120,
-    quantity: 8
+    quantity: 8,
   },
   {
     id: "p027",
@@ -216,7 +216,7 @@ export const initialProducts = [
     sku: "CLOTH007",
     category: "Clothing",
     price: 25,
-    quantity: 30
+    quantity: 30,
   },
   {
     id: "p028",
@@ -224,7 +224,7 @@ export const initialProducts = [
     sku: "CLOTH008",
     category: "Clothing",
     price: 28,
-    quantity: 27
+    quantity: 27,
   },
   {
     id: "p029",
@@ -232,7 +232,7 @@ export const initialProducts = [
     sku: "CLOTH009",
     category: "Clothing",
     price: 50,
-    quantity: 12
+    quantity: 12,
   },
   {
     id: "p030",
@@ -240,7 +240,7 @@ export const initialProducts = [
     sku: "CLOTH010",
     category: "Clothing",
     price: 32,
-    quantity: 20
+    quantity: 20,
   },
   {
     id: "p031",
@@ -248,7 +248,7 @@ export const initialProducts = [
     sku: "CLOTH011",
     category: "Clothing",
     price: 48,
-    quantity: 16
+    quantity: 16,
   },
   {
     id: "p032",
@@ -256,7 +256,7 @@ export const initialProducts = [
     sku: "CLOTH012",
     category: "Clothing",
     price: 30,
-    quantity: 24
+    quantity: 24,
   },
   {
     id: "p033",
@@ -264,7 +264,7 @@ export const initialProducts = [
     sku: "CLOTH013",
     category: "Clothing",
     price: 65,
-    quantity: 10
+    quantity: 10,
   },
   {
     id: "p034",
@@ -272,7 +272,7 @@ export const initialProducts = [
     sku: "CLOTH014",
     category: "Clothing",
     price: 24,
-    quantity: 35
+    quantity: 35,
   },
   {
     id: "p035",
@@ -280,7 +280,7 @@ export const initialProducts = [
     sku: "CLOTH015",
     category: "Clothing",
     price: 55,
-    quantity: 9
+    quantity: 9,
   },
   {
     id: "p036",
@@ -288,7 +288,7 @@ export const initialProducts = [
     sku: "CLOTH016",
     category: "Clothing",
     price: 110,
-    quantity: 6
+    quantity: 6,
   },
   {
     id: "p037",
@@ -296,7 +296,7 @@ export const initialProducts = [
     sku: "CLOTH017",
     category: "Clothing",
     price: 40,
-    quantity: 14
+    quantity: 14,
   },
   {
     id: "p038",
@@ -304,7 +304,7 @@ export const initialProducts = [
     sku: "CLOTH018",
     category: "Clothing",
     price: 52,
-    quantity: 19
+    quantity: 19,
   },
   {
     id: "p039",
@@ -312,7 +312,7 @@ export const initialProducts = [
     sku: "CLOTH019",
     category: "Clothing",
     price: 135,
-    quantity: 0
+    quantity: 0,
   },
   {
     id: "p040",
@@ -320,7 +320,7 @@ export const initialProducts = [
     sku: "CLOTH020",
     category: "Clothing",
     price: 15,
-    quantity: 5
+    quantity: 5,
   },
 
   // FOOTWEAR PRODUCTS
@@ -330,7 +330,7 @@ export const initialProducts = [
     sku: "FOOT001",
     category: "Footwear",
     price: 75,
-    quantity: 20
+    quantity: 20,
   },
   {
     id: "p042",
@@ -338,7 +338,7 @@ export const initialProducts = [
     sku: "FOOT002",
     category: "Footwear",
     price: 60,
-    quantity: 25
+    quantity: 25,
   },
   {
     id: "p043",
@@ -346,7 +346,7 @@ export const initialProducts = [
     sku: "FOOT003",
     category: "Footwear",
     price: 95,
-    quantity: 12
+    quantity: 12,
   },
   {
     id: "p044",
@@ -354,7 +354,7 @@ export const initialProducts = [
     sku: "FOOT004",
     category: "Footwear",
     price: 80,
-    quantity: 18
+    quantity: 18,
   },
   {
     id: "p045",
@@ -362,7 +362,7 @@ export const initialProducts = [
     sku: "FOOT005",
     category: "Footwear",
     price: 35,
-    quantity: 30
+    quantity: 30,
   },
   {
     id: "p046",
@@ -370,7 +370,7 @@ export const initialProducts = [
     sku: "FOOT006",
     category: "Footwear",
     price: 15,
-    quantity: 40
+    quantity: 40,
   },
   {
     id: "p047",
@@ -378,7 +378,7 @@ export const initialProducts = [
     sku: "FOOT007",
     category: "Footwear",
     price: 85,
-    quantity: 10
+    quantity: 10,
   },
   {
     id: "p048",
@@ -386,7 +386,7 @@ export const initialProducts = [
     sku: "FOOT008",
     category: "Footwear",
     price: 70,
-    quantity: 14
+    quantity: 14,
   },
   {
     id: "p049",
@@ -394,7 +394,7 @@ export const initialProducts = [
     sku: "FOOT009",
     category: "Footwear",
     price: 40,
-    quantity: 28
+    quantity: 28,
   },
   {
     id: "p050",
@@ -402,7 +402,7 @@ export const initialProducts = [
     sku: "FOOT010",
     category: "Footwear",
     price: 110,
-    quantity: 8
+    quantity: 8,
   },
   {
     id: "p051",
@@ -410,7 +410,7 @@ export const initialProducts = [
     sku: "FOOT011",
     category: "Footwear",
     price: 12,
-    quantity: 45
+    quantity: 45,
   },
   {
     id: "p052",
@@ -418,7 +418,7 @@ export const initialProducts = [
     sku: "FOOT012",
     category: "Footwear",
     price: 65,
-    quantity: 16
+    quantity: 16,
   },
   {
     id: "p053",
@@ -426,7 +426,7 @@ export const initialProducts = [
     sku: "FOOT013",
     category: "Footwear",
     price: 30,
-    quantity: 22
+    quantity: 22,
   },
   {
     id: "p054",
@@ -434,7 +434,7 @@ export const initialProducts = [
     sku: "FOOT014",
     category: "Footwear",
     price: 72,
-    quantity: 19
+    quantity: 19,
   },
   {
     id: "p055",
@@ -442,7 +442,7 @@ export const initialProducts = [
     sku: "FOOT015",
     category: "Footwear",
     price: 48,
-    quantity: 11
+    quantity: 11,
   },
   {
     id: "p056",
@@ -450,7 +450,7 @@ export const initialProducts = [
     sku: "FOOT016",
     category: "Footwear",
     price: 42,
-    quantity: 24
+    quantity: 24,
   },
   {
     id: "p057",
@@ -458,7 +458,7 @@ export const initialProducts = [
     sku: "FOOT017",
     category: "Footwear",
     price: 100,
-    quantity: 7
+    quantity: 7,
   },
   {
     id: "p058",
@@ -466,7 +466,7 @@ export const initialProducts = [
     sku: "FOOT018",
     category: "Footwear",
     price: 38,
-    quantity: 15
+    quantity: 15,
   },
   {
     id: "p059",
@@ -474,7 +474,7 @@ export const initialProducts = [
     sku: "FOOT019",
     category: "Footwear",
     price: 55,
-    quantity: 0
+    quantity: 0,
   },
   {
     id: "p060",
@@ -482,7 +482,7 @@ export const initialProducts = [
     sku: "FOOT020",
     category: "Footwear",
     price: 90,
-    quantity: 4
+    quantity: 4,
   },
 
   // 4. HOME & KITCHEN PRODUCTS
@@ -492,7 +492,7 @@ export const initialProducts = [
     sku: "HOME001",
     category: "Home & Kitchen",
     price: 35,
-    quantity: 20
+    quantity: 20,
   },
   {
     id: "p062",
@@ -500,7 +500,7 @@ export const initialProducts = [
     sku: "HOME002",
     category: "Home & Kitchen",
     price: 85,
-    quantity: 12
+    quantity: 12,
   },
   {
     id: "p063",
@@ -508,7 +508,7 @@ export const initialProducts = [
     sku: "HOME003",
     category: "Home & Kitchen",
     price: 45,
-    quantity: 18
+    quantity: 18,
   },
   {
     id: "p064",
@@ -516,7 +516,7 @@ export const initialProducts = [
     sku: "HOME004",
     category: "Home & Kitchen",
     price: 30,
-    quantity: 25
+    quantity: 25,
   },
   {
     id: "p065",
@@ -524,7 +524,7 @@ export const initialProducts = [
     sku: "HOME005",
     category: "Home & Kitchen",
     price: 20,
-    quantity: 35
+    quantity: 35,
   },
   {
     id: "p066",
@@ -532,7 +532,7 @@ export const initialProducts = [
     sku: "HOME006",
     category: "Home & Kitchen",
     price: 40,
-    quantity: 14
+    quantity: 14,
   },
   {
     id: "p067",
@@ -540,7 +540,7 @@ export const initialProducts = [
     sku: "HOME007",
     category: "Home & Kitchen",
     price: 28,
-    quantity: 16
+    quantity: 16,
   },
   {
     id: "p068",
@@ -548,7 +548,7 @@ export const initialProducts = [
     sku: "HOME008",
     category: "Home & Kitchen",
     price: 65,
-    quantity: 10
+    quantity: 10,
   },
   {
     id: "p069",
@@ -556,7 +556,7 @@ export const initialProducts = [
     sku: "HOME009",
     category: "Home & Kitchen",
     price: 50,
-    quantity: 13
+    quantity: 13,
   },
   {
     id: "p070",
@@ -564,7 +564,7 @@ export const initialProducts = [
     sku: "HOME010",
     category: "Home & Kitchen",
     price: 25,
-    quantity: 30
+    quantity: 30,
   },
   {
     id: "p071",
@@ -572,7 +572,7 @@ export const initialProducts = [
     sku: "HOME011",
     category: "Home & Kitchen",
     price: 55,
-    quantity: 17
+    quantity: 17,
   },
   {
     id: "p072",
@@ -580,7 +580,7 @@ export const initialProducts = [
     sku: "HOME012",
     category: "Home & Kitchen",
     price: 18,
-    quantity: 40
+    quantity: 40,
   },
   {
     id: "p073",
@@ -588,7 +588,7 @@ export const initialProducts = [
     sku: "HOME013",
     category: "Home & Kitchen",
     price: 150,
-    quantity: 6
+    quantity: 6,
   },
   {
     id: "p074",
@@ -596,7 +596,7 @@ export const initialProducts = [
     sku: "HOME014",
     category: "Home & Kitchen",
     price: 130,
-    quantity: 8
+    quantity: 8,
   },
   {
     id: "p075",
@@ -604,7 +604,7 @@ export const initialProducts = [
     sku: "HOME015",
     category: "Home & Kitchen",
     price: 32,
-    quantity: 22
+    quantity: 22,
   },
   {
     id: "p076",
@@ -612,7 +612,7 @@ export const initialProducts = [
     sku: "HOME016",
     category: "Home & Kitchen",
     price: 48,
-    quantity: 9
+    quantity: 9,
   },
   {
     id: "p077",
@@ -620,7 +620,7 @@ export const initialProducts = [
     sku: "HOME017",
     category: "Home & Kitchen",
     price: 22,
-    quantity: 27
+    quantity: 27,
   },
   {
     id: "p078",
@@ -628,7 +628,7 @@ export const initialProducts = [
     sku: "HOME018",
     category: "Home & Kitchen",
     price: 95,
-    quantity: 11
+    quantity: 11,
   },
   {
     id: "p079",
@@ -636,7 +636,7 @@ export const initialProducts = [
     sku: "HOME019",
     category: "Home & Kitchen",
     price: 26,
-    quantity: 0
+    quantity: 0,
   },
   {
     id: "p080",
@@ -644,8 +644,8 @@ export const initialProducts = [
     sku: "HOME020",
     category: "Home & Kitchen",
     price: 70,
-    quantity: 5
-  }
+    quantity: 5,
+  },
 ];
 // adding image property to the data
 initialProducts.forEach((product) => {
@@ -727,37 +727,39 @@ export const initialCustomers = [
 
 // HELPER FUNCTION TO COUNT THE TOTAL AMOUNT OF PRODUCTS AND RETURN THE DATA
 function createOrder(id, customerId, date, status, items) {
-  const total = items.reduce((sum, item) => { return sum + item.price * item.quantity}, 0);
+  const total = items.reduce((sum, item) => {
+    return sum + item.price * item.quantity;
+  }, 0);
   return {
     id,
     customerId,
     date,
     status,
     items,
-    total
-  }
+    total,
+  };
 }
 export const initialOrders = [
   // DELIVERED ORDERS
-  createOrder("o001", "c001", "2026-12-01", "Delivered", [
+  createOrder("o001", "c001", "2026-12-15", "Delivered", [
     { productId: "p001", name: "Wireless Mouse", price: 25, quantity: 2 },
     { productId: "p002", name: "Wireless Keyboard", price: 40, quantity: 1 },
   ]),
 
-  createOrder("o002", "c002", "2026-12-03", "Delivered", [
+  createOrder("o002", "c002", "2026-12-16", "Delivered", [
     { productId: "p003", name: "Bluetooth Headphones", price: 55, quantity: 1 },
     { productId: "p004", name: "USB-C Cable", price: 12, quantity: 2 },
   ]),
 
-  createOrder("o003", "c003", "2026-12-05", "Delivered", [
+  createOrder("o003", "c003", "2026-12-17", "Delivered", [
     { productId: "p041", name: "Running Shoes", price: 75, quantity: 1 },
   ]),
 
-  createOrder("o004", "c004", "2026-12-08", "Delivered", [
+  createOrder("o004", "c004", "2026-12-18", "Delivered", [
     { productId: "p061", name: "Electric Kettle", price: 35, quantity: 2 },
   ]),
 
-  createOrder("o005", "c005", "2026-12-10", "Delivered", [
+  createOrder("o005", "c005", "2026-12-19", "Delivered", [
     { productId: "p021", name: "Cotton T-Shirt", price: 20, quantity: 3 },
     { productId: "p022", name: "Denim Jeans", price: 45, quantity: 1 },
   ]),
@@ -782,7 +784,12 @@ export const initialOrders = [
 
   // PENDING ORDERS
   createOrder("o010", "c010", "2026-12-15", "Pending", [
-    { productId: "p008", name: "Portable Bluetooth Speaker", price: 65, quantity: 1 },
+    {
+      productId: "p008",
+      name: "Portable Bluetooth Speaker",
+      price: 65,
+      quantity: 1,
+    },
   ]),
 
   createOrder("o011", "c001", "2026-12-16", "Pending", [
@@ -790,7 +797,12 @@ export const initialOrders = [
   ]),
 
   createOrder("o012", "c002", "2026-12-17", "Pending", [
-    { productId: "p065", name: "Stainless Steel Water Bottle", price: 20, quantity: 2 },
+    {
+      productId: "p065",
+      name: "Stainless Steel Water Bottle",
+      price: 20,
+      quantity: 2,
+    },
   ]),
 
   // CANCELLED ORDERS

@@ -68,12 +68,12 @@ function displayProducts(searchTerm = "", categoryFilter = "all") {
         <td>${product.category}</td>
         <td>$${Number(product.price).toFixed(2)}</td>
         <td>${product.quantity}</td>
-        <td>
+        <td class="edit-delete-btn">
             <button class="edit-product" data-id="${product.id}">
             <i class="fas fa-edit"></i>
             </button>
             <button class="delete-product" data-id="${product.id}">
-            <i class="fas fa-trash">
+            <i class="fas fa-trash"></i>
             </button>
         </td>
         `;
