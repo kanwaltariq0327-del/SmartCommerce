@@ -12,6 +12,8 @@ const loginSection = document.getElementById("login-section");
 const registerSection = document.getElementById("register-section");
 const showLoginBtn = document.getElementById("show-login");
 const showRegisterBtn = document.getElementById("show-register");
+const dashboardSection = document.getElementById("dashboard-section");
+
 // adding event listeners for the visibility of each tab
 loginSection.classList.add("show");
 showRegisterBtn.addEventListener("click", () => {
@@ -54,6 +56,7 @@ passwordToggleBtn.forEach((button) => {
   });
 });
 
+dashboardSection.classList.remove('active')
 // REGISTRATION FORM SUBMISSION & VALIDATION
 const registerForm = document.getElementById("register-form");
 
@@ -158,10 +161,10 @@ loginForm.addEventListener("submit", (e) => {
 
   //dashboard ids
   const authContainer = document.querySelector(".auth-container");
-  const dashboardSection = document.getElementById("dashboard-section");
   const welcomeMessage = document.getElementById("welcome-message");
 
   authContainer.classList.add("hide");
+  dashboardSection.classList.add('active')
   dashboardSection.classList.add("show");
   welcomeMessage.textContent = `Welcome, ${existingUser.name}!`;
 });
@@ -169,10 +172,10 @@ loginForm.addEventListener("submit", (e) => {
 //CHECKING SESSION WHEN PAGE LOADS
 const savedSession = getData("session").length !== 0 ? getData("session") : getSession("session");
 const authContainer = document.querySelector(".auth-container");
-const dashboardSection = document.getElementById("dashboard-section");
 const welcomeMessage = document.getElementById("welcome-message");
 if (!Array.isArray(savedSession) && savedSession.userId) {
   authContainer.classList.add("hide");
+  dashboardSection.classList.add('active')
   dashboardSection.classList.add("show");
   welcomeMessage.textContent = `Welcome, ${savedSession.name}!`;
 } else {
