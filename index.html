@@ -295,28 +295,28 @@
             <div class="stat-icon"><i class="fas fa-wallet"></i></div>
             <div class="stat-info">
               <span class="stat-label">Revenue</span>
-              <strong class="stat-value">$0.00</strong>
+              <strong class="stat-value" id="dashboard-revenue">$0.00</strong>
             </div>
           </article>
           <article class="stat-card">
             <div class="stat-icon"><i class="fas fa-receipt"></i></div>
             <div class="stat-info">
               <span class="stat-label">Orders</span>
-              <strong class="stat-value">0</strong>
+              <strong class="stat-value" id="dashboard-orders">0</strong>
             </div>
           </article>
           <article class="stat-card">
             <div class="stat-icon"><i class="fas fa-users"></i></div>
             <div class="stat-info">
               <span class="stat-label">Customers</span>
-              <strong class="stat-value">0</strong>
+              <strong class="stat-value" id="dashboard-customers">0</strong>
             </div>
           </article>
           <article class="stat-card">
             <div class="stat-icon"><i class="fas fa-box"></i></div>
             <div class="stat-info">
               <span class="stat-label">Products</span>
-              <strong class="stat-value">0</strong>
+              <strong class="stat-value" id="dashboard-products">0</strong>
             </div>
           </article>
         </div>
@@ -338,7 +338,7 @@
                     <th>Status</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="recent-orders-body">
                   <tr>
                     <td colspan="5" class="empty-state">
                       No orders yet. New orders will appear here.
@@ -348,23 +348,31 @@
               </table>
             </div>
           </section>
-
           <section class="panel">
             <div class="panel-header">
               <h2>Top products</h2>
             </div>
-            <p class="empty-state">
-              No products yet. Add a product to see it here.
-            </p>
+            <div id="top-products-list" class="top-products-list">
+              <p class="empty-state">No sales data available yet.</p>
+            </div>
           </section>
-
           <section class="panel">
             <div class="panel-header">
               <h2>New customers</h2>
             </div>
-            <p class="empty-state">
-              No customers yet. Sign-ups will appear here.
-            </p>
+            <div id="new-customers-list" class="new-customers-list">
+              <p class="empty-state">No customers yet.</p>
+            </div>
+          </section>
+          <!-- LOW STOCK ALERTS -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Low Stock Alerts</h2>
+            </div>
+
+            <div id="low-stock-list">
+              <p class="empty-state">No stock alerts.</p>
+            </div>
           </section>
           <!-- ORDER STATUS -->
           <section class="panel">
@@ -378,7 +386,6 @@
               </canvas>
             </div>
           </section>
-
           <!-- SALES OVERVIEW -->
           <section class="panel panel-wide">
             <div class="panel-header">
@@ -479,7 +486,7 @@
           <h1>Orders</h1>
           <p>Manage and track customer orders.</p>
         </div>
-        <!-- ORDER SEARCH -->
+        <!-- ORDER SEARCH AND FILTER-->
         <div class="search-container search-bar">
           <input
             type="search"
@@ -551,9 +558,117 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-
               <tbody id="orders-table-body">
                 <!-- Orders will be displayed dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- ===================== PRODUCTS ===================== -->
+      <section id="products-section" class="products-section">
+        <div class="page-header">
+          <h1>Products</h1>
+          <p>Manage your store's products and inventory.</p>
+        </div>
+        <!-- PRODUCT SEARCH AND FILTER -->
+        <div class="search-container search-bar">
+          <input
+            type="search"
+            id="product-search"
+            placeholder="Search products by name or SKU..."
+          />
+          <div class="products-filter">
+            <select id="product-category-filter">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Footwear">Footwear</option>
+              <option value="Home & Kitchen">Home & Kitchen</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>All Products</h2>
+            <button type="button" id="add-product-btn">
+              <i class="fas fa-plus"></i>
+              Add Product
+            </button>
+          </div>
+
+          <!-- ADD PRODUCTS MODEL -->
+          <div id="product-modal" class="modal">
+            <form id="product-form">
+              <h2 id="product-form-title">Add Product</h2>
+              <label for="product-name">Product Name: </label>
+              <input
+                type="text"
+                id="product-name"
+                placeholder="Enter product name"
+                required
+              />
+              <label for="product-image">Product Image URL: </label>
+              <input
+                type="text"
+                id="product-image"
+                placeholder="Paste product image URL"
+              />
+              <label for="product-sku">SKU: </label>
+              <input
+                type="text"
+                id="product-sku"
+                placeholder="Enter product SKU"
+                required
+              />
+              <label for="product-category">Category:</label>
+              <select id="product-category" required>
+                <option value="">Choose a category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Home & Kitchen">Home & Kitchen</option>
+              </select>
+              <label for="product-price">Price: </label>
+              <input
+                type="number"
+                id="product-price"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter product price"
+                required
+              />
+              <label for="product-quantity">Stock Quantity: </label>
+              <input
+                type="number"
+                id="product-quantity"
+                min="0"
+                step="1"
+                placeholder="Enter stock quantity"
+                required
+              />
+
+              <button type="submit">Save Product</button>
+
+              <button type="button" id="close-product-modal">Cancel</button>
+            </form>
+          </div>
+          <!-- PRODUCTS TABLE -->
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>Image</th>
+                  <th>SKU</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body">
+                <!-- Products will be rendered dynamically -->
               </tbody>
             </table>
           </div>

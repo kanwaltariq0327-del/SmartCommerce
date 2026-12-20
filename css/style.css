@@ -699,28 +699,34 @@ input[type="password"]::-ms-clear {
 }
 
 /* ---------- Customer Section styling---------- */
-.customers-section {
+/* .customers-section {
   display: none;
 }
 
 .customers-section.active {
   display: block;
-}
+} */
 
 .search-container{
   max-width: 80%;
 }
 
 /* ---------- Order Section styling---------- */
-.orders-section {
+/* .orders-section {
   display: none;
 }
 
 .orders-section.active {
   display: block;
-}
+} */
 
 .orders-filter {
+  position: absolute;
+  right: 0;
+}
+
+/* ---------- Products Section styling---------- */
+.products-filter {
   position: absolute;
   right: 0;
 }

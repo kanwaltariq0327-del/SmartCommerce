@@ -8,6 +8,8 @@ import "./modules/auth.js";
 import "./modules/customer.js";
 import "./modules/order.js";
 import "./modules/theme.js";
+import "./modules/product.js";
+import { initializeDashboard } from "./modules/dashboard.js";
 
 // TOGGLE MENU FOR TOP NAV
 const menuToggle = document.getElementById('menu-toggle');
@@ -37,6 +39,7 @@ function initializeData() {
   };
 }
 initializeData();
+initializeDashboard();
 
 function initializeInventory() {
   // Stop if inventory has already been adjusted.

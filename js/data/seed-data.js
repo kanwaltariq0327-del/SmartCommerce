@@ -647,6 +647,10 @@ export const initialProducts = [
     quantity: 5
   }
 ];
+// adding image property to the data
+initialProducts.forEach((product) => {
+  product.image = "";
+});
 
 export const initialCustomers = [
   {

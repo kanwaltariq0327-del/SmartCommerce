@@ -1,4 +1,9 @@
 import { getData, saveData } from "../data/storage.js";
+import {
+  updateDashboardStats,
+  displayRecentOrders,
+  displayTopProducts,
+} from "./dashboard.js";
 
 const ordersTableBody = document.getElementById("orders-table-body");
 const orderSearch = document.getElementById("order-search");
@@ -66,11 +71,11 @@ function displayOrders(searchTerm = "", statusFilter = "all") {
 }
 displayOrders();
 
-// SEARCH BAR EVENT LISTENER
+// ORDER SEARCH EVENT LISTENER
 orderSearch.addEventListener("input", () => {
   displayOrders(orderSearch.value.trim(), orderStatusFilter.value);
 });
-// OPTION CHANGE EVENT LISTENER
+// ORDER SEARCH BASED ON STATUS
 orderStatusFilter.addEventListener("change", () => {
   displayOrders(orderSearch.value.trim(), orderStatusFilter.value);
 });
@@ -164,6 +169,10 @@ ordersTableBody.addEventListener("click", (e) => {
     const updatedOrders = orders.filter((order) => order.id !== orderId);
 
     saveData("orders", updatedOrders);
+    // Refresh dashboard
+    updateDashboardStats();
+    displayRecentOrders();
+    displayTopProducts();
     displayOrders();
   }
 });
@@ -189,7 +198,7 @@ addOrderBtn.addEventListener("click", () => {
 });
 closeOrderModal.addEventListener("click", closeOrderModalWindow);
 
-//FUNCTION TO SHOW CUSTOMERS FOR SELECTION
+//FUNCTION TO SHOW CUSTOMERS IN SELECT
 function populateOrderCustomers() {
   const customers = getData("customers");
 
@@ -441,6 +450,9 @@ orderForm.addEventListener("submit", (e) => {
   }
 
   saveData("orders", orders);
+  updateDashboardStats();
+  displayRecentOrders();
+  displayTopProducts();
   displayOrders();
   alert("Order added successfully!");
 

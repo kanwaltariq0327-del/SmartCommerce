@@ -1,4 +1,5 @@
 import { getData, saveData } from "../data/storage.js";
+import { updateDashboardStats, displayNewCustomers } from "./dashboard.js";
 
 const customersTableBody = document.getElementById("customers-table-body");
 const customerSearch = document.getElementById("customer-search");
@@ -120,6 +121,9 @@ customersTableBody.addEventListener("click", (e) => {
     });
 
     saveData("customers", updatedCustomers);
+    // Refresh dashboard
+    updateDashboardStats();
+    displayNewCustomers();
 
     displayCustomers();
   }
@@ -196,6 +200,8 @@ customerForm.addEventListener("submit", (e) => {
 
   // Save updated records
   saveData("customers", customers);
+  updateDashboardStats();
+  displayNewCustomers();
 
   displayCustomers();
   customerForm.reset();
