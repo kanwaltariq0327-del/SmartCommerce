@@ -180,6 +180,7 @@ if (!Array.isArray(savedSession) && savedSession.userId) {
   welcomeMessage.textContent = `Welcome, ${savedSession.name}!`;
 } else {
   authContainer.classList.remove("hide");
+  dashboardSection.classList.remove('active');
   dashboardSection.classList.remove("show");
 }
 
@@ -188,8 +189,8 @@ const logoutBtn = document.getElementById("logout-btn");
 logoutBtn.addEventListener("click", () => {
   removeData("session");
   removeSession("session");
+  dashboardSection.classList.remove('active')
   dashboardSection.classList.remove("show");
   authContainer.classList.remove("hide");
   loginForm.reset();
-  console.log("User logged out successfully!");
 });
