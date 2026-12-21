@@ -3,22 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartCommerce</title>
-    <!-- Apply saved/system theme before first paint (prevents a flash) -->
-    <script>
-      (function () {
-        var t;
-        try {
-          t = localStorage.getItem("smartcommerce-theme");
-        } catch (e) {}
-        if (!t) {
-          t = matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-        }
-        document.documentElement.setAttribute("data-theme", t);
-      })();
-    </script>
+    <title>SmartCommerce</title>    
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -701,6 +686,21 @@
       </section>
     </main>
 
+    <!-- -----------------------JS Scripts--------------------------- -->
+    <script>
+      (function () {
+        var t;
+        try {
+          t = localStorage.getItem("smartcommerce-theme");
+        } catch (e) {}
+        if (!t) {
+          t = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
     <script type="module" src="./js/app.js"></script>
   </body>
 </html>

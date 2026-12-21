@@ -83,7 +83,7 @@ orderStatusFilter.addEventListener("change", () => {
 });
 
 let editingOrderId = null; //declared variable to distinguish between adding a new data or just editing it
-// EDIT ORDERS  ------------------ill get to it later
+// EDIT ORDERS
 ordersTableBody.addEventListener("click", (e) => {
   // editing function
   const editButton = e.target.closest(".edit-order");
@@ -105,8 +105,8 @@ ordersTableBody.addEventListener("click", (e) => {
 
     populateOrderCustomers();
 
+    // filling up the forms values to edit
     orderCustomer.value = selectedOrder.customerId;
-
     document.getElementById("order-status").value = selectedOrder.status;
 
     orderProductsContainer.innerHTML = "";
@@ -117,7 +117,6 @@ ordersTableBody.addEventListener("click", (e) => {
       orderProductsContainer.appendChild(productRow);
 
       productRow.querySelector(".order-product-select").value = item.productId;
-
       productRow.querySelector(".order-product-quantity").value = item.quantity;
     });
 
@@ -325,6 +324,7 @@ orderForm.addEventListener("submit", (e) => {
   const products = getData("products");
   const orders = getData("orders");
 
+  // for editing
   const oldOrder = editingOrderId
     ? orders.find((order) => order.id === editingOrderId)
     : null;
@@ -352,6 +352,7 @@ orderForm.addEventListener("submit", (e) => {
       alert("Please enter a valid product quantity.");
       return;
     }
+    //for using same products in separate row
     const previousQuantity = requestedQuantities.get(productId) || 0;
     const totalRequested = previousQuantity + quantity;
     requestedQuantities.set(productId, totalRequested);

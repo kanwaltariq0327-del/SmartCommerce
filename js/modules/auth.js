@@ -56,7 +56,7 @@ passwordToggleBtn.forEach((button) => {
   });
 });
 
-dashboardSection.classList.remove('active')
+dashboardSection.classList.remove("active");
 // REGISTRATION FORM SUBMISSION & VALIDATION
 const registerForm = document.getElementById("register-form");
 
@@ -112,6 +112,32 @@ registerForm.addEventListener("submit", (e) => {
       users.push(newUser);
       saveData("users", users);
       registerForm.reset();
+      // CREATE SESSION FOR NEW USER
+      const session = {
+        userId: newUser.id,
+        name: newUser.name,
+        email: newUser.email,
+      };
+
+      // REMEMBER ME FUNCTIONALITY
+      const rememberMe = document.getElementById("remember-me");
+
+      if (rememberMe.checked) {
+        saveData("session", session);
+        removeSession("session");
+      } else {
+        saveSession("session", session);
+        removeData("session");
+      }
+
+      //show dashboard
+      const authContainer = document.querySelector(".auth-container");
+      const welcomeMessage = document.getElementById("welcome-message");
+
+      authContainer.classList.add("hide");
+      dashboardSection.classList.add("active");
+      dashboardSection.classList.add("show");
+      welcomeMessage.textContent = `Welcome, ${newUser.name}!`;
     }
   }
 });
@@ -159,28 +185,29 @@ loginForm.addEventListener("submit", (e) => {
     removeData("session");
   }
 
-  //dashboard ids
+  //show dashboard
   const authContainer = document.querySelector(".auth-container");
   const welcomeMessage = document.getElementById("welcome-message");
 
   authContainer.classList.add("hide");
-  dashboardSection.classList.add('active')
+  dashboardSection.classList.add("active");
   dashboardSection.classList.add("show");
   welcomeMessage.textContent = `Welcome, ${existingUser.name}!`;
 });
 
 //CHECKING SESSION WHEN PAGE LOADS
-const savedSession = getData("session").length !== 0 ? getData("session") : getSession("session");
+const savedSession =
+  getData("session").length !== 0 ? getData("session") : getSession("session");
 const authContainer = document.querySelector(".auth-container");
 const welcomeMessage = document.getElementById("welcome-message");
 if (!Array.isArray(savedSession) && savedSession.userId) {
   authContainer.classList.add("hide");
-  dashboardSection.classList.add('active')
+  dashboardSection.classList.add("active");
   dashboardSection.classList.add("show");
   welcomeMessage.textContent = `Welcome, ${savedSession.name}!`;
 } else {
   authContainer.classList.remove("hide");
-  dashboardSection.classList.remove('active');
+  dashboardSection.classList.remove("active");
   dashboardSection.classList.remove("show");
 }
 
@@ -189,7 +216,7 @@ const logoutBtn = document.getElementById("logout-btn");
 logoutBtn.addEventListener("click", () => {
   removeData("session");
   removeSession("session");
-  dashboardSection.classList.remove('active')
+  dashboardSection.classList.remove("active");
   dashboardSection.classList.remove("show");
   authContainer.classList.remove("hide");
   loginForm.reset();
