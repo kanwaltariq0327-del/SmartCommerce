@@ -24,9 +24,7 @@ export function displayRecentOrders() {
   const orders = getData("orders");
   const customers = getData("customers");
 
-  const recentOrders = [...orders]
-  .slice(-5)
-  .reverse();
+  const recentOrders = orders.slice(-5).reverse();
 
   const tableBody = document.getElementById("recent-orders-body");
 

@@ -4,7 +4,7 @@ import {
   displayRecentOrders,
   displayTopProducts,
   displayOrderStatusChart,
-  displaySalesChart
+  displaySalesChart,
 } from "./dashboard.js";
 
 const ordersTableBody = document.getElementById("orders-table-body");
@@ -112,7 +112,7 @@ ordersTableBody.addEventListener("click", (e) => {
     orderProductsContainer.innerHTML = "";
 
     selectedOrder.items.forEach((item) => {
-      const productRow = createOrderProductRow();
+      const productRow = createOrderProductRow(item.productId);
 
       orderProductsContainer.appendChild(productRow);
 
@@ -217,12 +217,12 @@ function populateOrderCustomers() {
 }
 
 // PRODUCT ROW
-function createOrderProductRow() {
+function createOrderProductRow(selectedProductId = null) {
   const products = getData("products");
 
   // Only show products that are currently in stock
   const availableProducts = products.filter((product) => {
-    return product.quantity > 0;
+    return product.quantity > 0 || product.id === selectedProductId;
   });
 
   const productRow = document.createElement("div");
@@ -309,7 +309,7 @@ orderProductsContainer.addEventListener("change", () => {
   calculateOrderTotal();
 });
 
-// ORDER SUBMISSION ------------------ill get to it later
+// ORDER SUBMISSION
 orderForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -334,6 +334,7 @@ orderForm.addEventListener("submit", (e) => {
 
   const orderItems = [];
   const requestedQuantities = new Map();
+
   for (const row of productRows) {
     const productId = row.querySelector(".order-product-select").value;
 

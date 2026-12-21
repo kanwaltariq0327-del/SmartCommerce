@@ -28,6 +28,7 @@ backdrop.addEventListener("click", () => toggleMenu(false));
 
 // SIDEBAR NAVIGATION
 const navLinks = document.querySelectorAll(".nav-links a");
+const searchContainer = document.getElementsByClassName("search-container");
 
 const sections = document.querySelectorAll(
   "#dashboard-section, #products-section, #customers-section, #orders-section, #reports-section, #settings-section",
@@ -66,6 +67,11 @@ navLinks.forEach((link) => {
     backdrop.classList.remove("active");
 
     link.classList.add("active");
+
+    // CLEAR ALL SEARCH INPUTS WHEN NAVIGATING
+    document.querySelectorAll(".search-container input").forEach((input) => {
+      input.value = "";
+    });
   });
 });
 
